@@ -1,0 +1,258 @@
+/* General body styles - remove background image here */
+body {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+}
+
+/* Specific background images for each page */
+.home-page {
+    background-image: url('../images/background_home.jpeg');
+}
+
+.search-page {
+    background-image: url('../images/background_search.jpeg');
+}
+
+.history-page {
+    background-image: url('../images/background_history.jpeg');
+}
+
+.progress-tracker-page {
+    background-image: url('../images/background_progress.jpeg');
+}
+
+.word-game-page {
+    background-image: url('../images/background_word_game.jpeg');
+}
+
+.settings-page {
+    background-image: url('../images/background_settings.jpeg');
+}
+
+/* Container and general styling remain the same */
+/* Remove background box */
+.container {
+    background: none;   /* no white overlay */
+    box-shadow: none;   /* remove shadow */
+    max-width: 100%;    /* take full width */
+    margin: 0;
+    padding: 0;
+}
+
+
+h1, h2 {
+    text-align: center;
+    color: rgb(107,193,213);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    font-size: 35px;               /* bigger text */
+    font-weight: bold;
+    margin-bottom: 20px;
+    
+}
+
+/* Style the navigation links and buttons */
+.nav a, button {
+    background-color: transparent;
+    border: none;
+    color: #007bff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    padding: 8px 12px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.nav a {
+    text-decoration: none;
+}
+
+button {
+    background-color: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Hover effect for links and buttons */
+.nav a:hover, button:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+    color: #0056b3;
+}
+
+
+
+/* Buttons at bottom */
+.home-buttons {
+    position: fixed;     /* keep at bottom */
+    bottom: 140px;        /* space from bottom */
+    left: 48%;
+    transform: translateX(-50%);  /* center horizontally */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Button style */
+.home-buttons a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px;                  /* same width for all */
+    height: 30px;                  /* taller button */
+    font-size: 27px;               /* bigger text */
+    font-weight: bold;
+    color: black;
+    background-color: rgb(107,193,213); /* playful blue */
+    padding: 12px 28px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    transition: all 0.3s ease-in-out;
+    text-decoration: none;         /* removes underline */
+
+}
+
+/* Hover */
+.home-buttons a:hover {
+    background-color: #ff9800;
+    transform: scale(1.08);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+
+
+/* =============================================================================================================================== */
+
+/* Search page styles */
+/* .search-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    text-align: center;
+} */
+
+.search-container {
+    background: rgba(255, 255, 255, 0.25);  /* More translucent for a glass feel */
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-radius: 28px;
+    padding: 40px 28px 28px 28px;
+    max-width: 420px;
+    margin: 46px auto 0 auto;  /* Add top margin for vertical centering */
+    text-align: center;
+    box-shadow: 0 8px 40px 0 rgba(31, 38, 135, 0.35);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Input box styling */
+.search-form .search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 18px;
+    padding: 10px 14px;
+    box-shadow: 0 1.5px 6px rgba(0,0,0,0.08);
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 18px;
+    border: none;
+    background: rgba(255,255,255,0.65);
+    border-radius: 10px;
+    outline: none;
+    transition: background 0.3s;
+}
+
+.search-form input[type="text"]:focus {
+    background: #fff;
+    box-shadow: 0 0 0 2px #3B82F6;
+}
+
+.search-btn {
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6EE7B7, #3B82F6);
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.search-btn:hover {
+    background: linear-gradient(135deg, #3B82F6, #6EE7B7);
+    transform: scale(1.06);
+}
+
+/* Speech buttons */
+.speech-controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 10px 18px;
+    font-size: 16px;
+    background: #673ab7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.control-btn:hover {
+    background: #ff9800;
+}
+
+/* Results */
+.result-card {
+    margin-top: 30px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    text-align: center;
+}
+
+.result-title {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.result-title span {
+    color: #007bff;
+    font-weight: bold;
+}
+
+.result-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.result-text {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.6;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}

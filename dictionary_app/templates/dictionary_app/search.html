@@ -1,0 +1,97 @@
+{% extends 'dictionary_app/base.html' %}
+{% load static %}
+{% block title %}Search Word{% endblock %}
+{% block body_class %}search-page{% endblock %}
+
+{% block content %}
+<div class="search-container">
+    <h2 class="search-title">🔍 Search for a Word</h2>
+    
+    <form method="post" action="{% url 'search' %}" class="search-form">
+        {% csrf_token %}
+        <div class="search-box">
+            <input type="text" name="word" id="word-input" placeholder="Enter a word..."
+                   value="{{ word }}" required>
+            <button type="submit" class="search-btn">Search</button>
+        </div>
+    </form>
+
+    <div class="speech-controls">
+        <button id="toggle-speech-btn" class="control-btn">🔊 Speech: ON</button>
+        <button id="pronounce-btn" class="control-btn">🗣 Pronounce Word</button>
+    </div>
+
+    {% if definition %}
+    <div class="result-card" style="display:none;" id="result-card">
+        <h3 class="result-title">✨ Results for <span>{{ word }}</span></h3>
+        {% if image_url %}
+            <img src="{{ image_url }}" alt="Image for {{ word }}" class="result-img">
+        {% endif %}
+        <p id="definition-text" class="result-text">{{ definition }}</p>
+    </div>
+    {% endif %}
+</div>
+
+<script src="{% static 'js/speech.js' %}"></script>
+<script src="{% static 'js/spell_check.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const pronounceBtn = document.getElementById("pronounce-btn");
+    const toggleSpeechBtn = document.getElementById("toggle-speech-btn");
+    const wordInput = document.getElementById("word-input");
+    const definitionEl = document.getElementById("definition-text");
+    const resultCard = document.getElementById("result-card");
+
+    // Toggle speech
+    if (toggleSpeechBtn) {
+        toggleSpeechBtn.addEventListener("click", function () {
+            speechEnabled = !speechEnabled;
+            toggleSpeechBtn.innerText = speechEnabled ? "🔊 Speech: ON" : "🔇 Speech: OFF";
+        });
+    }
+
+    // Pronounce the word in input box
+    if (pronounceBtn && wordInput) {
+        pronounceBtn.addEventListener("click", function () {
+            const word = wordInput.value.trim();
+            if (word) speak(word);
+        });
+    }
+
+    // Auto-speak definition when loaded
+    function speakDefinition() {
+        if (!definitionEl || !resultCard) return;
+
+        const text = definitionEl.innerText.trim();
+        if (!text) return;
+
+        // Load saved voice
+        const voices = window.speechSynthesis.getVoices();
+        const savedVoice = localStorage.getItem("speechVoice");
+        if (savedVoice === "male") {
+            const male = voices.find(v => v.voiceURI === "Google UK English Male");
+            if (male) selectedVoice = male;
+        } else if (savedVoice === "female") {
+            const female = voices.find(v => v.voiceURI === "Google UK English Female");
+            if (female) selectedVoice = female;
+        }
+
+        // Speak the definition
+        speak(text);
+
+        // Reveal definition after speech starts
+        resultCard.style.display = "block";
+    }
+
+    // Wait for voices to load if necessary
+    if (definitionEl && resultCard) {
+        if (window.speechSynthesis.getVoices().length === 0) {
+            window.speechSynthesis.onvoiceschanged = speakDefinition;
+        } else {
+            speakDefinition();
+        }
+    }
+});
+</script>
+{% endblock %}

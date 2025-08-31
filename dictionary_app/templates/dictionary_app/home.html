@@ -1,0 +1,13 @@
+{% extends 'dictionary_app/base.html' %}
+{% block title %}Home{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block content %}
+    <!-- <h2>Enhance your vocabulary with speech, history, games, and more.</h2> -->
+    <div class="home-buttons">
+        <a href="{% url 'search' %}">Search Word</a>
+        <a href="{% url 'history' %}">View History</a>
+        <a href="{% url 'progress' %}">Progress Tracker</a>
+        <a href="{% url 'word_game' %}">Word Game</a>
+        <a href="{% url 'settings' %}">Settings</a>
+    </div>
+{% endblock %}

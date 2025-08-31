@@ -1,0 +1,273 @@
+{% extends 'dictionary_app/base.html' %}
+{% load static %}
+{% block title %}Word Game{% endblock %}
+{% block body_class %}word-game-page{% endblock %}
+{% block content %}
+<div class="game-container">
+    <h2 class="game-title">🎮 Word Game</h2>
+    <p id="question" class="question">Loading...</p>
+    
+    <div class="options" id="options"></div>
+
+    <p id="result" class="result"></p>
+    
+    <button id="next-btn" class="next-btn">Next Question</button>
+</div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Sounds -->
+<audio id="correct-sound" src="{% static 'sounds/correct.mp3' %}"></audio>
+<audio id="wrong-sound" src="{% static 'sounds/wrong.mp3' %}"></audio>
+
+<style>
+    body.word-game-page {
+        background: url("{% static 'images/background_word_game.jpeg' %}") no-repeat center center fixed;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    .game-container {
+                  position: absolute;
+    /* Adjust these to exactly cover the VIEW HISTORY box on your image */
+    top: 36%;
+    left: 30%;
+    width: 600px;
+      height: 480px;     
+      margin: 0 auto;
+    background: rgba(18, 22, 26, 0.6);
+    border-radius: 15px;
+    padding: 30px;
+    color: #fff;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+    text-align: center;
+
+    }
+    .game-title {
+        font-size: 45px;
+        margin-bottom: 15px;
+        color: rgb(107,193,213);
+        animation: bounce 1.5s infinite;
+    }
+    .question {
+        font-size: 29px;
+        margin: 20px 0;
+        color: yellow;
+    }
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+  .option-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff9800, #ff5722); /* orange-red gradient (matches rocket/planet) */
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.option-btn:hover {
+    background: linear-gradient(135deg, #ff5722, #e91e63); /* pinkish hover */
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+    .result {
+        font-size: 18px;
+        margin-top: 10px;
+        min-height: 40px;
+    }
+.next-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4caf50, #2e7d32); /* green gradient */
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.next-btn:hover {
+    background: linear-gradient(135deg, #66bb6a, #388e3c);
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+    /* Shake animation */
+    .shake {
+        animation: shake 0.5s;
+    }
+    @keyframes shake {
+        0% { transform: translateX(0px); }
+        25% { transform: translateX(-8px); }
+        50% { transform: translateX(8px); }
+        75% { transform: translateX(-8px); }
+        100% { transform: translateX(0px); }
+    }
+
+    /* Bounce animation for title */
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* Confetti */
+    #confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+    }
+</style>
+
+<script>
+// Word bank
+const WORD_BANK = {
+    "cat": "A small animal that purrs and likes to play.",
+    "dog": "A friendly animal that barks and wags its tail.",
+    "apple": "A sweet fruit that can be red, green, or yellow.",
+    "ball": "A round object that you can throw or kick.",
+    "tree": "A plant with a trunk, branches, and leaves.",
+    "sun": "The bright star that lights up the day.",
+    "book": "Something you read to learn or for fun.",
+    "rain": "Water that falls from the clouds.",
+    "fish": "An animal that lives in water and swims.",
+    "house": "A place where people live and sleep.",
+    "car": "A vehicle that people drive on the road.",
+    "bird": "An animal that has wings and can fly.",
+    "flower": "A colorful plant that blooms in gardens.",
+    "milk": "A white drink that comes from cows.",
+    "shoe": "Something you wear on your feet.",
+    "chair": "Something you sit on.",
+    "table": "A flat surface to put things on.",
+    "pen": "Something you write with.",
+    "pencil": "A tool used for drawing or writing.",
+    "moon": "The bright object you see in the night sky.",
+    "star": "A tiny bright dot in the night sky.",
+    "bread": "A food made from flour and water.",
+    "water": "A drink that keeps you alive and healthy.",
+    "milkshake": "A sweet drink made with milk and ice cream.",
+    "cake": "A sweet dessert often eaten on birthdays.",
+    "butterfly": "A colorful insect that flies in gardens.",
+    "frog": "A small green animal that jumps and croaks.",
+    "rabbit": "A small animal with long ears that hops.",
+    "train": "A long vehicle that runs on tracks.",
+    "plane": "A vehicle that flies in the sky.",
+    "bus": "A large vehicle that carries many people.",
+    "hat": "Something you wear on your head.",
+    "glasses": "Something you wear to see better.",
+    "banana": "A long yellow fruit that is sweet.",
+    "orange": "A round orange fruit that is juicy.",
+    "grape": "A small round fruit that grows in bunches.",
+    "icecream": "A cold sweet treat that melts in your mouth.",
+    "toy": "Something you play with for fun.",
+    "doll": "A small figure that children play with.",
+    "trainset": "A toy set with a small train and tracks.",
+    "boat": "A vehicle that moves on water.",
+    "clock": "A device that shows time.",
+    "door": "Something you open to go in or out.",
+    "window": "A glass opening to see outside.",
+    "key": "A small object used to open doors.",
+    "bed": "A place to sleep.",
+    "pillow": "Something soft to rest your head on.",
+    "blanket": "Something warm to cover yourself.",
+    "sock": "Something you wear on your feet.",
+    "hat": "Something you wear on your head to protect from sun or cold."
+};
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const resultEl = document.getElementById("result");
+const nextBtn = document.getElementById("next-btn");
+const correctSound = document.getElementById("correct-sound");
+const wrongSound = document.getElementById("wrong-sound");
+
+let correctAnswer = "";
+
+function loadQuestion() {
+    resultEl.textContent = "";
+    optionsEl.innerHTML = "";
+    
+    const entries = Object.entries(WORD_BANK);
+    const [word, definition] = entries[Math.floor(Math.random() * entries.length)];
+    correctAnswer = definition;
+    questionEl.textContent = `What is the meaning of "${word}"?`;
+
+    let wrongDefs = entries.map(e => e[1]).filter(def => def !== definition);
+    wrongDefs = wrongDefs.sort(() => 0.5 - Math.random()).slice(0, 3);
+
+    const options = [...wrongDefs, definition].sort(() => 0.5 - Math.random());
+
+    options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        optionsEl.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected, btn) {
+    if (selected === correctAnswer) {
+        resultEl.textContent = "🎉 Correct! 🎉";
+        resultEl.style.color = "green";
+        correctSound.play();
+        // launchConfetti();
+    } else {
+        resultEl.textContent = `❌ Oops! Correct answer:\n${correctAnswer}`;
+        resultEl.style.color = "red";
+        wrongSound.play();
+        // btn.classList.add("shake");
+        // setTimeout(() => btn.classList.remove("shake"), 500);
+    }
+}
+
+// Confetti animation
+function launchConfetti() {
+    const duration = 2 * 1000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        const confetti = document.createElement("div");
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = "0px";
+        confetti.style.width = "10px";
+        confetti.style.height = "10px";
+        confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.opacity = "0.8";
+        confetti.style.borderRadius = "50%";
+        confetti.style.zIndex = 9999;
+        document.body.appendChild(confetti);
+
+        let fall = setInterval(() => {
+            confetti.style.top = (parseInt(confetti.style.top) + 5) + "px";
+            if (parseInt(confetti.style.top) > window.innerHeight) {
+                clearInterval(fall);
+                confetti.remove();
+            }
+        }, 16);
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+}
+
+nextBtn.onclick = loadQuestion;
+window.onload = loadQuestion;
+</script>
+{% endblock %}
