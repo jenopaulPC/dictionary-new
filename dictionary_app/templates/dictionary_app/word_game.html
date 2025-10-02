@@ -12,6 +12,9 @@
     <p id="result" class="result"></p>
     
     <button id="next-btn" class="next-btn">Next Question</button>
+
+    <a href="{% url 'home' %}" class="back-btn">Back to Home</a>
+
 </div>
 
 <!-- Confetti canvas -->
@@ -47,6 +50,25 @@
     text-align: center;
 
     }
+
+    .back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #2196f3, #0d47a1); /* blue gradient */
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.back-btn:hover {
+    background: linear-gradient(135deg, #42a5f5, #1565c0);
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
     .game-title {
         font-size: 45px;
         margin-bottom: 15px;
@@ -264,7 +286,7 @@ function launchConfetti() {
         if (Date.now() < end) {
             requestAnimationFrame(frame);
         }
-    })();
+    })();   
 }
 
 nextBtn.onclick = loadQuestion;

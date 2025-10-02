@@ -17,16 +17,14 @@
 .space-container {
   position: relative;
   width: 100%;
-  max-width: 1200px; /* or your screen max width */
+  max-width: 1200px;
   margin: 0 auto;
   min-height: 100vh;
   padding: 0;
 }
 
-/* Panel positioned where VIEW HISTORY is on the image */
 .view-history-panel {
   position: absolute;
-  /* Adjust these to exactly cover the VIEW HISTORY box on your image */
   top: 39%;
   left: -5%;
   width: 550px;
@@ -36,58 +34,70 @@
   box-shadow: 0 8px 32px rgba(0,0,0,0.45);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
-  padding: 25px 25px 18px 25px;
-  overflow-y: auto;
+  padding: 0 0 10px 0;
   color: #ffe066;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
 }
 
-/* Scrollbar for overflow */
-.view-history-panel::-webkit-scrollbar {
-  width: 7px;
+/* Back button pinned inside panel */
+.back-btn-container {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(13, 34, 60, 0.95);
+  padding: 12px 20px;
 }
-
-.view-history-panel::-webkit-scrollbar-thumb {
-  background: rgba(4, 179, 255, 0.7);
-  border-radius: 5px;
+.back-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: rgba(4, 179, 255, 0.8);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.back-btn:hover {
+  background-color: rgba(3, 214, 243, 0.9);
 }
 
 /* Table styling */
 .view-history-panel table {
   width: 100%;
-  border-collapse: separate;
-  border-radius: 15px;
-  overflow: hidden;
-  background: rgba(19, 50, 101, 0.3);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 2px 14px rgba(31, 38, 135, 0.2);
+  border-collapse: collapse;
   font-size: 1rem;
 }
 
-.view-history-panel thead tr {
+/* Sticky headers */
+.view-history-panel thead th {
+  position: sticky;
+  top: 48px; /* below back button */
+  z-index: 10;
   background: linear-gradient(90deg, #027af7 0%, #03d6f3 100%);
-}
-
-.view-history-panel th,
-.view-history-panel td {
-  padding: 14px 12px;
-  border-bottom: 1px solid rgba(4, 179, 255, 0.2);
-}
-
-.view-history-panel th {
   color: #fff;
   font-weight: 600;
   font-size: 1.1rem;
+  padding: 14px 12px;
 }
 
+/* Table rows */
+.view-history-panel td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(4, 179, 255, 0.2);
+      text-align: center;
+    vertical-align: middle;
+
+}
 .view-history-panel tbody tr:hover {
   background: rgba(254, 209, 83, 0.09);
 }
-
 .view-history-panel strong {
   color: #ffd700;
 }
 
+/* Show definition link */
 .show-def {
   cursor: pointer;
   color: #ffd700;
@@ -97,12 +107,12 @@
   display: inline-block;
   transition: color 0.3s ease;
 }
-
 .show-def:hover {
   color: #65ffff;
   text-decoration: underline;
 }
 
+/* Definition box */
 .definition-box {
   display: none;
   margin-top: 10px;
@@ -115,6 +125,31 @@
   font-size: 0.9rem;
 }
 
+/* Delete button */
+.delete-btn {
+  background: rgba(255, 0, 0, 0.7);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.delete-btn:hover {
+  background: rgba(255, 0, 0, 0.9);
+}
+
+/* Scrollbar style */
+.view-history-panel::-webkit-scrollbar {
+  width: 7px;
+}
+.view-history-panel::-webkit-scrollbar-thumb {
+  background: rgba(4, 179, 255, 0.7);
+  border-radius: 5px;
+  
+}
+
 /* Responsive adjustments */
 @media screen and (max-width: 768px) {
   .view-history-panel {
@@ -122,27 +157,32 @@
     width: calc(100% - 40px);
     height: auto;
     margin: 20px auto;
-    padding: 25px 20px;
     border-radius: 20px;
     box-shadow: none;
     backdrop-filter: none;
     background: rgba(13, 34, 60, 0.75);
   }
+  .view-history-panel thead th {
+    top: 44px; /* smaller button height */
+  }
 }
-
-
 </style>
 
 <div class="space-container">
-  <!-- <h2>🚀 Search History</h2> -->
-  
   <div class="view-history-panel">
+
+    <!-- 🔙 Back Button -->
+    <div class="back-btn-container">
+      <a href="{% url 'home' %}" class="back-btn">⬅ Back to Home</a>
+    </div>
+
     {% if history_list %}
       <table>
         <thead>
           <tr>
             <th>Word</th>
             <th>Date</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -155,12 +195,19 @@
               <div id="definition-{{ item.id }}" class="definition-box">{{ item.definition }}</div>
             </td>
             <td>{{ item.date|date:"Y-m-d H:i" }}</td>
+            <td>
+              <form method="post" action="{% url 'delete_history' item.id %}" style="display:inline;">
+                {% csrf_token %}
+                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                 <button type="submit" class="delete-btn"><i class="fas fa-trash"></i></button>
+              </form>
+            </td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     {% else %}
-      <p style="text-align: center; color:#ffe066; font-size: 1.2em;">No search history found.</p>
+      <p style="text-align: center; color:#ffe066; font-size: 1.2em; margin: 15px;">No search history found.</p>
     {% endif %}
   </div>
 </div>

@@ -5,6 +5,14 @@
 
 {% block content %}
 <div class="search-container">
+
+
+    <!-- 🔙 Back Button -->
+    <div class="back-btn-container">
+        <a href="{% url 'home' %}" class="back-btn">⬅ Back to Home</a>
+    </div>
+
+    
     <h2 class="search-title">🔍 Search for a Word</h2>
     
     <form method="post" action="{% url 'search' %}" class="search-form">

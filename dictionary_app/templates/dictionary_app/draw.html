@@ -1,0 +1,48 @@
+{% extends 'dictionary_app/base.html' %}
+{% load static %}
+{% block title %}Draw Something{% endblock %}
+{% block body_class %}draw-page{% endblock %}
+
+{% block content %}
+
+<div style="text-align:center; margin-top: 20px;">
+    <a href="{% url 'home' %}" class="back-btn">⬅ Back to Home</a>
+</div>
+
+
+<div class="draw-container">
+    <h2 class="draw-title">🚀 Draw Something</h2>
+    <div class="toolbar">
+        <button id="pencil" class="tool-btn active">✏️ Pencil</button>
+        <button id="eraser" class="tool-btn">🧽 Eraser</button>
+        <button id="brush" class="tool-btn">🖌️ Brush</button>
+
+        <div class="color-palette" id="color-palette">
+            <div class="color-box" data-color="#000000" style="background:#000000"></div>
+            <div class="color-box" data-color="#ff0000" style="background:#ff0000"></div>
+            <div class="color-box" data-color="#00ff00" style="background:#00ff00"></div>
+            <div class="color-box" data-color="#0000ff" style="background:#0000ff"></div>
+            <div class="color-box" data-color="#ffff00" style="background:#ffff00"></div>
+            <div class="color-box" data-color="#800080" style="background:#800080"></div>
+        </div>
+
+<div id="color-picker-toggle">
+    <img src="{% static 'images/color-icon.png' %}" alt="Color Picker Icon" class="color-icon">
+</div>
+
+
+        <div id="pickr-container" style="display:none;"></div>
+
+        <button id="clear" class="tool-btn">🧹 Clear</button>
+    </div>
+
+    <canvas id="drawing-canvas"></canvas>
+</div>
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr"></script>
+
+<script src="{% static 'js/draw.js' %}"></script>
+{% endblock %}
+

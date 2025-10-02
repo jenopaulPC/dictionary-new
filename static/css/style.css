@@ -32,6 +32,9 @@ body {
     background-image: url('../images/background_settings.jpeg');
 }
 
+/*  -=======================================================================================*/
+
+
 /* Container and general styling remain the same */
 /* Remove background box */
 .container {
@@ -86,7 +89,7 @@ button {
 /* Buttons at bottom */
 .home-buttons {
     position: fixed;     /* keep at bottom */
-    bottom: 140px;        /* space from bottom */
+    bottom: 110px;        /* space from bottom */
     left: 48%;
     transform: translateX(-50%);  /* center horizontally */
     display: flex;
@@ -135,6 +138,26 @@ button {
     box-shadow: 0 6px 15px rgba(0,0,0,0.2);
     text-align: center;
 } */
+
+.back-btn-container {
+    margin-bottom: 15px;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #673ab7;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.back-btn:hover {
+    background: #ff9800;
+}
+
 
 .search-container {
     background: rgba(255, 255, 255, 0.25);  /* More translucent for a glass feel */
@@ -255,4 +278,108 @@ button {
     padding: 15px;
     border-radius: 8px;
     border: 1px solid #eee;
+}
+
+
+/* =============================================================================================================================== */
+
+
+/* Add these new styles for the drawing page */
+.draw-container {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.draw-title {
+    color: #ffd43b;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+        align-items: center; /* Align items vertically */
+
+}
+
+.tool-btn {
+    padding: 10px 18px;
+    font-size: 16px;
+    background: #673ab7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tool-btn:hover {
+    background: #ff9800;
+}
+
+.tool-btn.active {
+    background: #4caf50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.8);
+}
+
+#drawing-canvas {
+    border: 2px solid #fff;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+#color-picker {
+    border: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Add these new styles for the color palette */
+.color-palette {
+    display: flex;
+    gap: 8px;
+}
+
+.color-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.color-box:hover {
+    transform: scale(1.2);
+}
+
+.color-box[data-color="#000000"] { background-color: #000; }
+.color-box[data-color="#ff0000"] { background-color: #f00; }
+.color-box[data-color="#00ff00"] { background-color: #0f0; }
+.color-box[data-color="#0000ff"] { background-color: #00f; }
+.color-box[data-color="#ffff00"] { background-color: #ff0; }
+.color-box[data-color="#800080"] { background-color: #808080; } /* Use a more visually distinct color here like purple */
+
+.color-box.active {
+    outline: 2px solid #555; /* A subtle border to show it's selected */
+    transform: scale(1.1); /* Make it pop slightly */
+}
+
+.color-icon {
+    width: 40px;
+    height: 40px;
 }

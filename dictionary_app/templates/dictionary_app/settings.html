@@ -48,6 +48,11 @@
             <button type="submit" class="btn btn-export">📂 Export History</button>
         </form>
     </div>
+
+    <!-- Back to Home Button -->
+<div style="text-align:center; margin-top: 20px;">
+    <a href="{% url 'home' %}" class="back-btn">⬅ Back to Home</a>
+</div>
 </div>
 
 <!-- Import speech.js -->
@@ -87,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
 /* --- Container --- */
 .settings-container {
     position: absolute;
-    top: 28%;
+    top: 25%;
     left: 8%;
     width: 700px;
     min-height: 600px;

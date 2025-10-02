@@ -1,5 +1,5 @@
 # views.py
-from django.shortcuts import render ,redirect
+from django.shortcuts import get_object_or_404, render ,redirect
 from .models import History
 import requests
 from django.http import JsonResponse, HttpResponse
@@ -108,3 +108,11 @@ def export_history(request):
     return response
 
 
+def delete_history(request, id):
+    if request.method == "POST":
+        history_item = get_object_or_404(History, id=id)
+        history_item.delete()
+    return redirect('history')
+
+def draw_view(request):
+    return render(request, 'dictionary_app/draw.html')
